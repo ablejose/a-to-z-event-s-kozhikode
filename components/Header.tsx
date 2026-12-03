@@ -4,18 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, Phone } from "lucide-react";
-import { site, navLinks, telLink, waLink, copy, logoMark } from "@/config/site";
+import { site, navLinks, telLink, waLink, copy, logo, logoMark } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 export default function Header() {
-  const [solid, setSolid] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  // With the brand logo, the bar stays dark so the logo's white + red read exactly as designed.
+  const solid = scrolled && !logo;
   const [open, setOpen] = useState(false);
   // Target to scroll to AFTER the mobile drawer has finished closing.
   const pendingHash = useRef<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -67,11 +69,19 @@ export default function Header() {
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
         solid
           ? "border-b border-sand/70 bg-[rgba(255,255,255,0.88)] backdrop-blur-[16px]"
-          : "border-b border-espresso/30 bg-[rgba(36,28,21,0.92)] backdrop-blur-[10px]"
+          : logo
+            ? cn("border-b border-white/10 backdrop-blur-[12px]", scrolled ? "bg-[rgba(8,8,8,0.92)]" : "bg-[rgba(8,8,8,0.55)]")
+            : "border-b border-espresso/30 bg-[rgba(36,28,21,0.92)] backdrop-blur-[10px]"
       )}
     >
       <div className="mx-auto flex max-w-shell items-center justify-between px-5 py-4 md:px-8">
         <Link href="/" className="flex items-center gap-3 leading-none" aria-label={`${site.fullName} home`}>
+          {logo ? (
+            // Exact brand artwork. Header stays dark so the white/red logo is always true to the original.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logo} alt={site.fullName} width={588} height={500} draggable={false} className="h-12 w-auto select-none md:h-14" />
+          ) : (
+          <>
           {logoMark && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logoMark} alt="" aria-hidden className="h-9 w-9 object-contain" />
@@ -84,6 +94,8 @@ export default function Header() {
             {site.kicker}
           </span>
           </span>
+          </>
+          )}
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -150,7 +162,12 @@ export default function Header() {
               transition={{ type: "tween", ease: [0.22, 1, 0.36, 1], duration: 0.5 }}
             >
               <div className="flex items-center justify-between">
-                <span className="font-display text-2xl">{site.name}</span>
+                {logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={logo} alt={site.fullName} width={588} height={500} className="h-12 w-auto" />
+                ) : (
+                  <span className="font-display text-2xl">{site.name}</span>
+                )}
                 <button aria-label="Close menu" onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-full text-ivory">
                   <X size={22} />
                 </button>

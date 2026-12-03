@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { copy, heroSlides, logoMark, site, waLink } from "@/config/site";
+import { copy, heroSlides, heroVideo, logo, logoMark, site, waLink } from "@/config/site";
 import { t } from "@/lib/copy";
 
 /** A new slide every 2s. Each one slides in from the right, so the show always moves forward. */
@@ -17,10 +17,28 @@ export default function Hero() {
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   // `step` only ever increases; the visible slide is step % length.
   const [step, setStep] = useState(0);
-  const count = heroSlides.length;
+  const count = heroVideo ? 1 : heroSlides.length;
   const current = step % count;
+  // Video: landscape cut on wide screens, portrait cut on phones; poster only for reduced motion.
+  const [video, setVideo] = useState<{ src: string; poster: string } | null>(null);
 
   useEffect(() => {
+    const hv = heroVideo;
+    if (!hv) return;
+    const pick = () => {
+      const portrait = window.matchMedia("(max-width: 639px)").matches;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const poster = portrait ? hv.portraitPoster : hv.poster;
+      setVideo({ src: reduce ? "" : portrait ? hv.portraitSrc : hv.src, poster });
+    };
+    pick();
+    const mq = window.matchMedia("(max-width: 639px)");
+    mq.addEventListener("change", pick);
+    return () => mq.removeEventListener("change", pick);
+  }, []);
+
+  useEffect(() => {
+    if (heroVideo) return;
     heroSlides.forEach((s) => {
       const im = new window.Image();
       im.src = s.src;
@@ -38,6 +56,7 @@ export default function Hero() {
   // Incoming slide travels in from the right over the outgoing one, which drifts
   // left a little (parallax). Everything else waits off-stage on the right.
   useLayoutEffect(() => {
+    if (heroVideo) return;
     const prev = (step - 1 + count) % count;
     slideRefs.current.forEach((el, i) => {
       if (!el) return;
@@ -94,7 +113,30 @@ export default function Hero() {
   return (
     <section id="hero" className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-espresso">
       <div ref={mediaRef} className="absolute inset-0" style={{ willChange: "transform" }}>
-        {heroSlides.map((s, i) => (
+        {heroVideo ? (
+          <>
+            {/* Posters paint instantly (and stay for reduced motion) while the video loads. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={heroVideo.portraitPoster} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover sm:hidden" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={heroVideo.poster} alt="" aria-hidden className="absolute inset-0 hidden h-full w-full object-cover sm:block" />
+            {video?.src && (
+              <video
+                key={video.src}
+                className="absolute inset-0 h-full w-full object-cover"
+                src={video.src}
+                poster={video.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-hidden
+              />
+            )}
+          </>
+        ) : (
+          heroSlides.map((s, i) => (
           <div
             key={s.src}
             ref={(el) => {
@@ -114,7 +156,8 @@ export default function Hero() {
               style={{ transformOrigin: "50% 60%" }}
             />
           </div>
-        ))}
+          ))
+        )}
       </div>
 
       <div
@@ -126,7 +169,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto flex h-full max-w-shell flex-col items-center justify-center px-6 pt-16 text-center">
-        {logoMark && (
+        {!logo && logoMark && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logoMark} alt="" aria-hidden className="mb-5 h-14 w-14 object-contain md:h-16 md:w-16" />
         )}
@@ -134,6 +177,24 @@ export default function Hero() {
           {t(copy.hero.eyebrow)}
         </p>
         <h1 className="mt-4 flex flex-col items-center">
+          {logo ? (
+            <>
+              <span className="sr-only">{site.fullName}</span>
+              {/* Exact brand artwork as the title: no recolouring, no re-typesetting. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={logo}
+                alt=""
+                aria-hidden
+                width={588}
+                height={500}
+                fetchPriority="high"
+                className="h-auto w-[min(62vw,250px)] select-none md:w-[300px]"
+                style={{ filter: "drop-shadow(0 6px 30px rgba(0,0,0,0.55))" }}
+                draggable={false}
+              />
+            </>
+          ) : (
           <span
             className="display-xl text-ivory"
             style={{
@@ -144,6 +205,7 @@ export default function Hero() {
           >
             {site.name}
           </span>
+          )}
           <span
             className="mt-2 font-sans text-[0.78rem] font-semibold uppercase md:text-sm"
             style={{ letterSpacing: "0.42em", paddingLeft: "0.42em", color: "#F1D9A6", textShadow: "0 1px 16px rgba(0,0,0,0.6)" }}

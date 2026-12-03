@@ -50,6 +50,11 @@ export interface BusinessInput {
 
   /** Live site origin, no trailing slash. */
   url: string;
+
+  /** Full transparent logo, relative to /events/<slug>/. */
+  logo?: string;
+  /** Background hero video (paths relative to /events/<slug>/). */
+  heroVideo?: { src: string; poster: string; portraitSrc?: string; portraitPoster?: string };
 }
 
 /** Template stock used for every generated site (public/template). */
@@ -122,8 +127,10 @@ export function fromBusiness(b: BusinessInput): EventConfig {
     reputation: { rating: b.rating ?? 0, reviews: b.reviewCount ?? 0 },
     media: {
       base: `/events/${b.slug}`,
-      heroPoster: STOCK.heroSlides[0].src,
+      heroPoster: b.heroVideo?.poster ?? STOCK.heroSlides[0].src,
       heroSlides: STOCK.heroSlides,
+      heroVideo: b.heroVideo,
+      logo: b.logo,
       ogImage: STOCK.ogImage,
       brandDir: STOCK.brandDir,
       about: STOCK.about,

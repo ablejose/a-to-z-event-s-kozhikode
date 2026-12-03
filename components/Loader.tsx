@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { logoMark, site } from "@/config/site";
+import { logo, logoMark, site } from "@/config/site";
 
 /**
  * Intro: a gold ring draws itself around the brand mark, the name rises in
@@ -85,6 +85,23 @@ export default function Loader() {
         animate={revealing ? { opacity: 0, y: -14, filter: "blur(4px)" } : { opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ duration: 0.4, ease: EASE }}
       >
+        {logo ? (
+          // Exact brand artwork: the full A TO Z EVENTS logo, untouched.
+          // eslint-disable-next-line @next/next/no-img-element
+          <motion.img
+            src={logo}
+            alt=""
+            aria-hidden
+            width={588}
+            height={500}
+            draggable={false}
+            className="h-auto w-[min(58vw,240px)] select-none md:w-[280px]"
+            initial={{ opacity: 0, scale: 0.9, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: reduce ? 0 : 1.1, delay: reduce ? 0 : 0.15, ease: EASE }}
+          />
+        ) : (
+        <>
         {/* Ring + mark */}
         <div className="relative grid h-28 w-28 place-items-center md:h-32 md:w-32">
           <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
@@ -157,6 +174,9 @@ export default function Loader() {
         >
           {site.descriptor}
         </motion.p>
+
+        </>
+        )}
 
         {/* Progress hairline */}
         <span aria-hidden className="mt-8 block h-px w-40 overflow-hidden bg-ivory/10">

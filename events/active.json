@@ -29,5 +29,12 @@
     "gallery/04.webp",
     "gallery/05.webp"
   ],
-  "url": "https://a-to-z-event-s-kozhikode.vercel.app"
+  "url": "https://a-to-z-event-s-kozhikode.vercel.app",
+  "logo": "brand/logo.webp",
+  "heroVideo": {
+    "src": "video/hero.mp4",
+    "poster": "video/hero.webp",
+    "portraitSrc": "video/hero-portrait.mp4",
+    "portraitPoster": "video/hero-portrait.webp"
+  }
 }

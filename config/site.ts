@@ -76,6 +76,20 @@ export const heroSlides = (event.media.heroSlides ?? TEMPLATE_HERO_SLIDES).map(s
 /** Optional transparent brand mark for the loader + header. */
 export const logoMark = event.media.logoMark ? asset(event.media.logoMark) : undefined;
 
+/** Full brand logo (exact artwork, transparent) for the hero title, loader and header. */
+export const logo = event.media.logo ? asset(event.media.logo) : undefined;
+
+/** Background hero video, resolved to media.base. Undefined -> slideshow. */
+const hv = event.media.heroVideo;
+export const heroVideo = hv
+  ? {
+      src: asset(hv.src),
+      poster: asset(hv.poster),
+      portraitSrc: asset(hv.portraitSrc ?? hv.src),
+      portraitPoster: asset(hv.portraitPoster ?? hv.poster),
+    }
+  : undefined;
+
 export const DEFAULT_WA_MESSAGE = t(templateCopy.cta.waMessage);
 
 export const waLink = (text: string = DEFAULT_WA_MESSAGE) =>
