@@ -79,7 +79,7 @@ export default function Header() {
           {logo ? (
             // Exact brand artwork. Header stays dark so the white/red logo is always true to the original.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logo} alt={site.fullName} width={588} height={500} draggable={false} className="h-12 w-auto select-none md:h-14" />
+            <img src={logo} alt={site.fullName} width={494} height={586} draggable={false} className="h-12 w-auto select-none md:h-14" />
           ) : (
           <>
           {logoMark && (
@@ -164,7 +164,7 @@ export default function Header() {
               <div className="flex items-center justify-between">
                 {logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={logo} alt={site.fullName} width={588} height={500} className="h-12 w-auto" />
+                  <img src={logo} alt={site.fullName} width={494} height={586} className="h-12 w-auto" />
                 ) : (
                   <span className="font-display text-2xl">{site.name}</span>
                 )}

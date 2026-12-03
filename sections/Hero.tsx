@@ -168,6 +168,29 @@ export default function Hero() {
         }}
       />
 
+      {logo && (
+        <>
+          {/* Soft dark glow in the corner so the white + red artwork reads on any video frame. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute bottom-0 right-0 z-[4] h-[60%] w-[60%] md:h-[70%] md:w-[45%] max-sm:bottom-auto max-sm:top-0 max-sm:h-[45%]"
+            style={{ background: "radial-gradient(closest-side at 72% 70%, rgba(0,0,0,0.55), rgba(0,0,0,0))" }}
+          />
+          {/* Exact brand artwork, untouched: transparent PNG/WebP, no box, no filter. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logo}
+            alt=""
+            aria-hidden
+            width={494}
+            height={586}
+            fetchPriority="high"
+            draggable={false}
+            className="pointer-events-none absolute z-[11] h-auto select-none right-5 top-24 w-[92px] sm:w-[130px] md:right-12 md:top-auto md:bottom-14 md:w-[190px] lg:right-16 lg:bottom-16 lg:w-[220px]"
+          />
+        </>
+      )}
+
       <div className="relative z-10 mx-auto flex h-full max-w-shell flex-col items-center justify-center px-6 pt-16 text-center">
         {!logo && logoMark && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -178,22 +201,7 @@ export default function Hero() {
         </p>
         <h1 className="mt-4 flex flex-col items-center">
           {logo ? (
-            <>
-              <span className="sr-only">{site.fullName}</span>
-              {/* Exact brand artwork as the title: no recolouring, no re-typesetting. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={logo}
-                alt=""
-                aria-hidden
-                width={588}
-                height={500}
-                fetchPriority="high"
-                className="h-auto w-[min(62vw,250px)] select-none md:w-[300px]"
-                style={{ filter: "drop-shadow(0 6px 30px rgba(0,0,0,0.55))" }}
-                draggable={false}
-              />
-            </>
+            <span className="sr-only">{site.fullName}</span>
           ) : (
           <span
             className="display-xl text-ivory"

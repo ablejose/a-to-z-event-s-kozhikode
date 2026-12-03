@@ -92,8 +92,8 @@ export default function Loader() {
             src={logo}
             alt=""
             aria-hidden
-            width={588}
-            height={500}
+            width={494}
+            height={586}
             draggable={false}
             className="h-auto w-[min(58vw,240px)] select-none md:w-[280px]"
             initial={{ opacity: 0, scale: 0.9, y: 12 }}
