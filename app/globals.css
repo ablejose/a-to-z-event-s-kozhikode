@@ -57,6 +57,42 @@ html.lenis body {
   line-height: 1.1;
   color: var(--espresso);
 }
+
+.atoz-wordmark {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.35rem, 1vw, 0.75rem);
+  color: #fff;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.atoz-wordmark-name {
+  font-size: clamp(3.5rem, 12.5vw, 8.25rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  white-space: nowrap;
+}
+
+.atoz-wordmark-descriptor {
+  font-size: clamp(1.05rem, 3.5vw, 2.1rem);
+  font-weight: 750;
+  letter-spacing: 0.29em;
+  line-height: 1.15;
+  padding-inline-start: 0.29em;
+}
+
+.atoz-wordmark-name > span,
+.atoz-wordmark-descriptor > span {
+  color: #ff3029;
+}
+
+.atoz-wordmark-descriptor > span {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;

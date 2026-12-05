@@ -47,6 +47,8 @@ export interface BusinessInput {
 
   /** Their own photos, relative to /events/<slug>/ — e.g. "gallery/01.jpg". */
   gallery: string[];
+  /** Optional business photos for the About section. */
+  about?: EventConfig["media"]["about"];
 
   /** Live site origin, no trailing slash. */
   url: string;
@@ -133,7 +135,7 @@ export function fromBusiness(b: BusinessInput): EventConfig {
       logo: b.logo,
       ogImage: STOCK.ogImage,
       brandDir: STOCK.brandDir,
-      about: STOCK.about,
+      about: b.about ?? STOCK.about,
       gallery: b.gallery.map((src, i) => ({ src, alt: `${b.name} — event photo ${i + 1}` })),
     },
     reviews: (b.reviews ?? []).map((r) => ({ ...r, source: "Google review" })),

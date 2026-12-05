@@ -34,6 +34,16 @@
     "gallery/09.webp",
     "gallery/10.webp"
   ],
+  "about": [
+    {
+      "src": "gallery/07.webp",
+      "alt": "Lavender reception stage with tall illuminated arches and a blush sofa"
+    },
+    {
+      "src": "gallery/09.webp",
+      "alt": "Warm gold wedding stage with a floral canopy and an ivory loveseat"
+    }
+  ],
   "url": "https://a-to-z-event-s-kozhikode.vercel.app",
   "logo": "brand/logo.webp",
   "heroVideo": {

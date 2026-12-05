@@ -4,13 +4,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { copy, heroSlides, heroVideo, logo, logoMark, site, waLink } from "@/config/site";
+import { copy, event, heroSlides, heroVideo, logo, logoMark, site, waLink } from "@/config/site";
 import { t } from "@/lib/copy";
 
 /** A new slide every 2s. Each one slides in from the right, so the show always moves forward. */
 const HERO_INTERVAL_MS = 2000;
 const SLIDE_MS = 1100;
 const SLIDE_EASE = "cubic-bezier(0.77, 0, 0.18, 1)";
+const hasAtoZWordmark = event.slug === "a-to-z-event-s-kozhikode";
 
 export default function Hero() {
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -168,7 +169,7 @@ export default function Hero() {
         }}
       />
 
-      {logo && (
+      {!hasAtoZWordmark && logo && (
         <>
           {/* Soft dark glow in the corner so the white + red artwork reads on any video frame. */}
           <div
@@ -192,15 +193,20 @@ export default function Hero() {
       )}
 
       <div className="relative z-10 mx-auto flex h-full max-w-shell flex-col items-center justify-center px-6 pt-16 text-center">
-        {!logo && logoMark && (
+        {!hasAtoZWordmark && !logo && logoMark && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logoMark} alt="" aria-hidden className="mb-5 h-14 w-14 object-contain md:h-16 md:w-16" />
         )}
         <p className="eyebrow eyebrow-center" style={{ color: "rgba(255,255,255,0.85)" }}>
           {t(copy.hero.eyebrow)}
         </p>
-        <h1 className="mt-4 flex flex-col items-center">
-          {logo ? (
+        <h1 className="mt-4 flex flex-col items-center" aria-label={hasAtoZWordmark ? "A TO Z Events" : undefined}>
+          {hasAtoZWordmark ? (
+            <span aria-hidden className="atoz-wordmark">
+              <span className="atoz-wordmark-name">A{" "}<span>TO</span>{" "}Z</span>
+              <span className="atoz-wordmark-descriptor"><span>E</span>VENTS</span>
+            </span>
+          ) : logo ? (
             <span className="sr-only">{site.fullName}</span>
           ) : (
           <span
@@ -214,12 +220,14 @@ export default function Hero() {
             {site.name}
           </span>
           )}
-          <span
-            className="mt-2 font-sans text-[0.78rem] font-semibold uppercase md:text-sm"
-            style={{ letterSpacing: "0.42em", paddingLeft: "0.42em", color: "#F1D9A6", textShadow: "0 1px 16px rgba(0,0,0,0.6)" }}
-          >
-            {site.descriptor}
-          </span>
+          {!hasAtoZWordmark && (
+            <span
+              className="mt-2 font-sans text-[0.78rem] font-semibold uppercase md:text-sm"
+              style={{ letterSpacing: "0.42em", paddingLeft: "0.42em", color: "#F1D9A6", textShadow: "0 1px 16px rgba(0,0,0,0.6)" }}
+            >
+              {site.descriptor}
+            </span>
+          )}
         </h1>
 
         <p className="display mt-7 max-w-2xl italic" style={{ fontSize: "clamp(1.25rem, 2.6vw, 1.9rem)", color: "rgba(255,255,255,0.95)" }}>
