@@ -203,7 +203,7 @@ export default function Hero() {
         <h1 className="mt-4 flex flex-col items-center" aria-label={hasAtoZWordmark ? "A TO Z Events" : undefined}>
           {hasAtoZWordmark ? (
             <span aria-hidden className="atoz-wordmark">
-              <span className="atoz-wordmark-name">A{" "}<span>TO</span>{" "}Z</span>
+              <span className="atoz-wordmark-name">A<span>TO</span>Z</span>
               <span className="atoz-wordmark-descriptor"><span>E</span>VENTS</span>
             </span>
           ) : logo ? (
