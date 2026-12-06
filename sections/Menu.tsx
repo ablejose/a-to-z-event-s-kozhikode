@@ -74,7 +74,12 @@ function VegMark({ veg }: { veg?: boolean }) {
   );
 }
 
-export default function Menu() {
+type Props = {
+  performances?: readonly string[];
+  onRemovePerformance?: (name: string) => void;
+};
+
+export default function Menu({ performances = [], onRemovePerformance }: Props) {
   const [catIdx, setCatIdx] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
   const [guests, setGuests] = useState(GUESTS.initial);
@@ -173,7 +178,7 @@ export default function Menu() {
   const pct = ((guests - GUESTS.min) / (GUESTS.max - GUESTS.min)) * 100;
   const nudge = (d: number) => setGuests((g) => Math.min(GUESTS.max, Math.max(GUESTS.min, g + d)));
 
-  const send = () => {
+  const quoteHref = () => {
     const lines = [t(copy.cta.waQuoteIntro), ""];
     if (name.trim()) lines.push(`${c.waName}: ${name.trim()}`);
     lines.push(`${c.waEvent}: ${occasion}`);
@@ -183,13 +188,23 @@ export default function Menu() {
     if (grouped.length) {
       lines.push(`${c.waMenu} (${picked.length} ${picked.length === 1 ? "dish" : "dishes"}):`);
       grouped.forEach((g) => lines.push(`• ${g.title}: ${g.items.map((i) => i.name).join(", ")}`));
-    } else {
+    } else if (!performances.length) {
       lines.push(`${c.waMenu}: please suggest one.`);
+    }
+    if (performances.length) {
+      lines.push("", "Entertainment:");
+      performances.forEach((performance) => lines.push(`• ${performance}`));
+      lines.push("Please include entertainment rates.");
     }
     if (notes.trim()) lines.push("", `${c.waNotes}: ${notes.trim()}`);
     lines.push("", c.waOutro);
-    window.open(waLink(lines.join("\n")), "_blank", "noopener,noreferrer");
+    return waLink(lines.join("\n"));
   };
+
+  const selection = [
+    picked.length > 0 ? `${picked.length} ${picked.length === 1 ? "dish" : "dishes"}` : "",
+    performances.length > 0 ? `${performances.length} ${performances.length === 1 ? "performance" : "performances"}` : "",
+  ].filter(Boolean).join(" · ");
 
   const ActiveIcon = iconFor(active.id);
   const step = picked.length === 0 ? 0 : 1;
@@ -443,7 +458,7 @@ export default function Menu() {
                 {/* Card header */}
                 <div className="relative px-6 pb-4 pt-6 text-center">
                   <span aria-hidden className="mx-auto block h-px w-16 bg-saffron/60" />
-                  <p className="mt-3 font-display text-[1.7rem] italic leading-none">{c.listTitle}</p>
+                  <p className="mt-3 font-display text-[1.7rem] italic leading-none">{performances.length ? "Your event quote" : c.listTitle}</p>
                   <label htmlFor="menu-name" className="sr-only">
                     {c.nameLabel}
                   </label>
@@ -537,6 +552,22 @@ export default function Menu() {
                     </AnimatePresence>
                   )}
                 </div>
+
+                {performances.length > 0 && (
+                  <div className="mt-4 px-6">
+                    <p className="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-saffron/90">Entertainment</p>
+                    <ul className="mt-1">
+                      {performances.map((name) => (
+                        <li key={name} className="flex items-center justify-between gap-3 py-0.5">
+                          <span className="font-display text-[0.98rem] text-ivory/90">{name}</span>
+                          <button type="button" aria-label={`Remove ${name}`} onClick={() => onRemovePerformance?.(name)} className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-ivory/55 hover:bg-ivory/10 hover:text-ivory">
+                            <X size={13} />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div className="mt-4 border-t border-ivory/10 px-6 pb-5 pt-5">
                   {/* Guests slider */}
@@ -645,22 +676,23 @@ export default function Menu() {
 
               {/* Always-visible call to action */}
               <div className="border-t border-ivory/10 bg-[#1c150f] px-6 pb-5 pt-4">
-                <button
-                  type="button"
-                  onClick={send}
+                <a
+                  href={quoteHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="quote-cta group relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-full bg-saffron py-2.5 pl-6 pr-2.5 text-left text-espresso transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-14px_rgba(196,137,46,0.75)]"
                 >
                   <span className="relative z-10 min-w-0 leading-tight">
                     <span className="block font-sans text-[0.95rem] font-bold">{c.submit}</span>
                     <span className="block truncate font-sans text-[0.7rem] font-medium text-espresso/75">
-                      {picked.length > 0 ? `${picked.length} ${picked.length === 1 ? "dish" : "dishes"}` : "Menu to suggest"} · {guests} {c.guestsUnit} · {occasion}
+                      {selection || "Menu to suggest"} · {guests} {c.guestsUnit} · {occasion}
                     </span>
                   </span>
                   <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-espresso text-[#25D366] transition-transform duration-300 group-hover:scale-105">
                     <WhatsAppIcon size={20} />
                   </span>
-                </button>
-                <p className="mt-2.5 text-center font-sans text-[0.68rem] text-ivory/45">{c.submitNote}</p>
+                </a>
+                <p className="mt-2.5 text-center font-sans text-[0.68rem] text-ivory/45">{performances.length ? "Opens WhatsApp with your selections ready to send." : c.submitNote}</p>
               </div>
             </div>
           </div>
@@ -689,7 +721,7 @@ export default function Menu() {
 
       {/* Mobile: quick jump to the quote panel once dishes are picked */}
       <AnimatePresence>
-        {picked.length > 0 && inSection && !panelVisible && (
+        {selection && inSection && !panelVisible && (
           <motion.button
             type="button"
             onClick={scrollToPanel}
@@ -706,7 +738,7 @@ export default function Menu() {
                 </>
               ) : (
                 <>
-                  <strong className="font-semibold text-saffron">{picked.length}</strong> dishes · {guests} {c.guestsUnit}
+                  <strong className="font-semibold text-saffron">{selection}</strong> · {guests} {c.guestsUnit}
                 </>
               )}
             </span>

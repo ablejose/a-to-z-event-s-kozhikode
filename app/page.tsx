@@ -7,8 +7,9 @@ import Process from "@/sections/Process";
 import About from "@/sections/About";
 import Testimonials from "@/sections/Testimonials";
 import Menu from "@/sections/Menu";
+import EventQuote from "@/sections/EventQuote";
 import Footer from "@/sections/Footer";
-import { variant } from "@/config/site";
+import { event, variant } from "@/config/site";
 
 /**
  * Page order follows the AIDA conversion journey — hero, proof, offer, reviews,
@@ -46,7 +47,7 @@ export default function HomePage() {
         return <Section key={key} />;
       })}
       <Testimonials />
-      <Menu />
+      {event.slug === "a-to-z-event-s-kozhikode" ? <EventQuote /> : <Menu />}
       <Footer />
     </main>
   );
