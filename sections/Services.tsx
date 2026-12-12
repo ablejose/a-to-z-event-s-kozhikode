@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import { Img } from "@/components/ui/Img";
 import { services } from "@/config/services";
 import { copy } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 /**
  * WHAT WE DO — template-level offer (config/template.ts). Event configs only
@@ -28,12 +29,20 @@ export default function Services() {
           </h2>
         </Reveal>
 
-        <div className={`mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 ${services.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {services.map((s, i) => {
             const num = String(i + 1).padStart(2, "0");
             const open = openId === s.id;
             return (
-              <Reveal key={s.id} delay={i * 0.1} className="h-full">
+              <Reveal
+                key={s.id}
+                delay={(i % 3) * 0.1}
+                className={cn(
+                  "min-w-0",
+                  i < 3 ? "lg:col-span-2" : "lg:col-span-3",
+                  i === 4 && "sm:col-span-2"
+                )}
+              >
                 <article
                   tabIndex={0}
                   aria-expanded={open}
@@ -44,13 +53,21 @@ export default function Services() {
                       toggle(s.id);
                     }
                   }}
-                  className="group relative block aspect-[4/3] h-full cursor-pointer overflow-hidden rounded-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron sm:aspect-[3/4]"
+                  className={cn(
+                    "group relative block aspect-[4/3] min-h-[19rem] w-full cursor-pointer overflow-hidden rounded-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
+                    i !== 4 && "sm:aspect-[3/4]",
+                    i === 4 && "sm:aspect-[2/1]",
+                    i >= 3 && "lg:aspect-[3/2]"
+                  )}
                 >
                   <Img
                     src={s.image}
                     alt={s.title}
                     fallbackSeed={s.image}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 lg:group-hover:scale-105"
+                    className={cn(
+                      "absolute inset-0 h-full w-full object-cover transition-transform duration-700 lg:group-hover:scale-105",
+                      s.id === "entertainment" && "object-[center_60%]"
+                    )}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/0" />
                   <div

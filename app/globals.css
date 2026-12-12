@@ -70,7 +70,7 @@ html.lenis body {
   justify-items: center;
   color: #fff;
   font-family: "ATOZ Wordmark", var(--font-manrope), sans-serif;
-  font-size: clamp(5.8rem, 16vw, 11rem);
+  font-size: clamp(5.22rem, 14.4vw, 9.9rem);
   font-weight: 700;
   white-space: nowrap;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 8px 30px rgba(0, 0, 0, 0.5);

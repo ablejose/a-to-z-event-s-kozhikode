@@ -9,7 +9,7 @@ import { seo } from "@/config/seo";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.fullName,
-    short_name: `${site.name} ${site.kicker}`,
+    short_name: site.name,
     description: seo.ogDescription,
     start_url: "/",
     scope: "/",

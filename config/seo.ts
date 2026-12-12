@@ -21,20 +21,33 @@ export const seo = {
 /** LocalBusiness structured data for the active event. */
 export const jsonLd = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "Caterer", "FoodEstablishment"],
+  "@type": "FoodEstablishment",
   "@id": `${site.url}/#business`,
   name: site.fullName,
-  alternateName: site.name,
+  alternateName: `${site.name} ${event.location.city}`,
   description: seo.description,
   slogan: site.tagline,
   image: [`${site.url}${brandAssets.ogImage}`, `${site.url}${brandAssets.heroPoster}`],
   logo: `${site.url}${brandAssets.dir}/android-chrome-512x512.png`,
   url: site.url,
   telephone: site.phone,
-  priceRange: s.priceRange,
   currenciesAccepted: s.currency,
-  paymentAccepted: s.payment,
   servesCuisine: [...s.cuisines],
+  hasMenu: `${site.url}/#menu`,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": `${site.url}/#webpage`,
+    url: `${site.url}/`,
+    name: seo.title,
+    inLanguage: seo.lang,
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.fullName,
+      publisher: { "@id": `${site.url}/#business` },
+    },
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: event.location.street,
@@ -47,7 +60,7 @@ export const jsonLd = {
     ? { "@type": "GeoCoordinates", latitude: event.location.geo.lat, longitude: event.location.geo.lng }
     : undefined,
   hasMap: site.mapsLink,
-  areaServed: site.serviceAreas.map((a) => ({ "@type": "City", name: a })),
+  areaServed: { "@type": "State", name: site.region, containedInPlace: { "@type": "Country", name: "India" } },
   sameAs: [event.web.instagram, event.web.facebook, event.web.youtube].filter(Boolean),
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",

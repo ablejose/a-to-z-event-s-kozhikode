@@ -4,20 +4,25 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { waLink } from "@/config/site";
 import { asset } from "@/lib/copy";
 import { cn } from "@/lib/utils";
+import RequestField, { type useRequests } from "@/components/RequestField";
 
 export const entertainmentOptions = [
   { name: "Chendamelam", description: "A traditional Kerala chenda ensemble" },
   { name: "Band Set", description: "Live brass and percussion for the entrance" },
   { name: "Kathakali", description: "Kerala’s classical dance-drama" },
   { name: "Oppana", description: "The music and dance of a Malabar wedding" },
+  { name: "Nasik Dhol", description: "Live dhol drumming for the wedding procession" },
+  { name: "Party Poppers", description: "A burst of confetti for the couple’s entrance" },
 ];
 
 type Props = {
+  requests: ReturnType<typeof useRequests>;
+  onSave: () => void;
   selected: readonly string[];
   onToggle: (name: string) => void;
 };
 
-export default function Entertainment({ selected, onToggle }: Props) {
+export default function Entertainment({ selected, onToggle, requests, onSave }: Props) {
   const rateRequest = [
     "Hi A to Z Events, I'd like to ask about entertainment for my event.",
     "",
@@ -45,7 +50,7 @@ export default function Entertainment({ selected, onToggle }: Props) {
 
         <div className="lg:order-1">
           <h2 id="entertainment-heading" className="display text-4xl md:text-5xl">Entertainment</h2>
-          <p className="body-copy mt-4">Choose performances for your celebration. Ask for entertainment rates or include them with your catering quote.</p>
+          <p className="body-copy mt-4">Choose live performances and special effects for your celebration. Ask for rates separately or include them in your catering quote.</p>
 
           <ul className="mt-6 grid gap-2.5 sm:grid-cols-2" aria-label="Entertainment options">
             {entertainmentOptions.map(({ name, description }) => {
@@ -75,16 +80,21 @@ export default function Entertainment({ selected, onToggle }: Props) {
             })}
           </ul>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <RequestField kind="entertainment" requests={requests} />
+          <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap">
+            <Button href="#menu" variant={selected.length ? "primary" : "outline"}
+              onClick={selected.length ? onSave : undefined} className="w-full sm:w-auto">
+              {selected.length ? "Save & continue to menu" : "Continue to menu"}
+              <ArrowDown size={16} aria-hidden />
+            </Button>
             {selected.length > 0 && (
-              <Button href={waLink(rateRequest)} external variant="gold">
+              <Button href={waLink(rateRequest)} external variant="ghost" className="text-sm">
                 <WhatsAppIcon size={17} /> Ask for entertainment rates
               </Button>
             )}
-            <Button href="#menu" variant="outline">Continue to menu <ArrowDown size={15} aria-hidden /></Button>
           </div>
           <p className="mt-3 min-h-5 font-sans text-xs text-muted" role="status">
-            {selected.length > 0 && `${selected.length} ${selected.length === 1 ? "performance" : "performances"} added to your event quote.`}
+            {selected.length > 0 && `${selected.length} entertainment ${selected.length === 1 ? "option" : "options"} added to your event quote.`}
           </p>
         </div>
       </div>

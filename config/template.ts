@@ -232,7 +232,7 @@ export const templateCopy = {
   },
 
   hero: {
-    eyebrow: "{city} · {district}",
+    eyebrow: "Serving all of {region}",
     body: "Weddings, receptions and functions across {district} — cooked fresh, styled beautifully, and run end to end.",
     posterAlt: "A celebration catered and staged by {brand}",
     scroll: "Scroll",
@@ -278,7 +278,7 @@ export const templateCopy = {
     headingAccent: "care.",
     body:
       "{fullName} is based in {area}, {city}. From weddings and receptions to house functions and inaugurations, we handle the whole day — fresh food and buffets, live counters, floral and stage décor, and on-ground coordination. Cooked fresh, served hot, and managed so you can enjoy the occasion.",
-    points: ["{hours}", "Delivery available", "Serving {city} & {district}"],
+    points: ["{hours}", "Delivery available", "Serving all of {region}"],
     reviewsLink: "Read our {reviews} reviews on Google",
   },
 
@@ -310,10 +310,9 @@ export const templateCopy = {
     listTitle: "Your menu card",
     listEmpty: "Your menu card is empty — tap + beside any dish to start.",
     coverage: "Courses covered",
-    nameLabel: "Name on the menu",
-    namePlaceholder: "e.g. Anu & Joel",
-    notesLabel: "Anything special?",
-    notesPlaceholder: "Less spice, more vegetarian, an extra live counter, a theme…",
+    nameLabel: "Your name",
+    namePlaceholder: "e.g. Anu Thomas",
+    phoneLabel: "Phone number",
     clear: "Clear",
     guestsLabel: "Number of guests",
     guestsUnit: "guests",
@@ -326,7 +325,7 @@ export const templateCopy = {
     toastAdded: "added to your menu",
     mobileBarCta: "Get quote",
     waName: "Name",
-    waNotes: "Special requests",
+    waPhone: "Phone",
     waGuests: "Guests",
     waEvent: "Occasion",
     waDate: "Date",
@@ -348,12 +347,12 @@ export const templateCopy = {
 
   seo: {
     /** Title + descriptions. Tokens filled from the event config. */
-    title: "{fullName} — {city}, {region}",
+    title: "{fullName} | Wedding Catering & Event Management in {region}",
     titleTemplate: "%s · {brand}, {city}",
     description:
-      "{fullName} in {city}, {district} — wedding catering, buffets, live counters and complete event management across {region}. Rated {rating} on Google. {hours}. Call {phone} or enquire on WhatsApp.",
+      "{fullName} in {city} offers wedding catering, buffets, live counters and complete event management across {region}. Call {phone} for a quote.",
     ogDescription:
-      "Wedding catering, buffets and complete event management across {city} & {district}. Rated {rating} on Google. {hours}.",
+      "Plan your wedding anywhere in {region} with {fullName}. Explore catering menus, stage décor, flowers and live entertainment from our team in {city}.",
     category: "Catering & Event Management",
     /** Generated keyword patterns — {city}/{district}/{region} filled per event. */
     keywords: [

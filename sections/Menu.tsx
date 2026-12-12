@@ -23,6 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import RequestField, { useRequests } from "@/components/RequestField";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { copy, waLink } from "@/config/site";
 import { menu, menuPresets } from "@/config/menu";
@@ -75,18 +76,21 @@ function VegMark({ veg }: { veg?: boolean }) {
 }
 
 type Props = {
+  entertainmentSaved?: boolean;
   performances?: readonly string[];
   onRemovePerformance?: (name: string) => void;
 };
 
-export default function Menu({ performances = [], onRemovePerformance }: Props) {
+export default function Menu({ performances = [], entertainmentSaved, onRemovePerformance }: Props) {
   const [catIdx, setCatIdx] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
   const [guests, setGuests] = useState(GUESTS.initial);
   const [occasion, setOccasion] = useState<string>(c.eventTypes[0]);
   const [date, setDate] = useState("");
   const [name, setName] = useState("");
-  const [notes, setNotes] = useState("");
+  const [phone, setPhone] = useState("");
+  const food = useRequests();
+  const hasFood = picked.length > 0 || food.items.length > 0;
   const [preset, setPreset] = useState<string | null>(null);
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
 
@@ -181,6 +185,7 @@ export default function Menu({ performances = [], onRemovePerformance }: Props) 
   const quoteHref = () => {
     const lines = [t(copy.cta.waQuoteIntro), ""];
     if (name.trim()) lines.push(`${c.waName}: ${name.trim()}`);
+    if (phone.trim()) lines.push(`${c.waPhone}: ${phone.trim()}`);
     lines.push(`${c.waEvent}: ${occasion}`);
     lines.push(`${c.waGuests}: ${guests}`);
     if (date) lines.push(`${c.waDate}: ${formatDate(date)}`);
@@ -188,29 +193,32 @@ export default function Menu({ performances = [], onRemovePerformance }: Props) 
     if (grouped.length) {
       lines.push(`${c.waMenu} (${picked.length} ${picked.length === 1 ? "dish" : "dishes"}):`);
       grouped.forEach((g) => lines.push(`• ${g.title}: ${g.items.map((i) => i.name).join(", ")}`));
-    } else if (!performances.length) {
+    } else if (!performances.length && !food.items.length) {
       lines.push(`${c.waMenu}: please suggest one.`);
+    }
+    if (food.items.length) {
+      lines.push("Food requests:", ...food.items.map((item) => `• ${item}`));
     }
     if (performances.length) {
       lines.push("", "Entertainment:");
       performances.forEach((performance) => lines.push(`• ${performance}`));
       lines.push("Please include entertainment rates.");
     }
-    if (notes.trim()) lines.push("", `${c.waNotes}: ${notes.trim()}`);
     lines.push("", c.waOutro);
     return waLink(lines.join("\n"));
   };
 
   const selection = [
     picked.length > 0 ? `${picked.length} ${picked.length === 1 ? "dish" : "dishes"}` : "",
-    performances.length > 0 ? `${performances.length} ${performances.length === 1 ? "performance" : "performances"}` : "",
+    food.items.length ? `${food.items.length} food ${food.items.length === 1 ? "request" : "requests"}` : "",
+    performances.length > 0 ? `${performances.length} entertainment ${performances.length === 1 ? "option" : "options"}` : "",
   ].filter(Boolean).join(" · ");
 
   const ActiveIcon = iconFor(active.id);
-  const step = picked.length === 0 ? 0 : 1;
+  const step = hasFood ? 1 : 0;
 
   return (
-    <section ref={sectionRef} id="menu" data-hide-fab aria-labelledby="menu-heading" className="relative bg-cream py-16 md:py-24">
+    <section ref={sectionRef} id="menu" data-hide-fab aria-labelledby="menu-heading" className="relative scroll-mt-16 bg-cream py-16 md:py-24">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(196,137,46,0.45), transparent)" }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full" style={{ background: "radial-gradient(circle, rgba(196,137,46,0.12) 0%, rgba(196,137,46,0) 70%)" }} />
@@ -225,6 +233,17 @@ export default function Menu({ performances = [], onRemovePerformance }: Props) 
             {c.heading}
           </h2>
           <p className="body-copy mx-auto mt-4 max-w-xl">{t(c.body)}</p>
+          {entertainmentSaved && performances.length > 0 && (
+            <div role="status" className="mx-auto mt-5 max-w-lg rounded-2xl border border-sand bg-white px-5 py-4 text-left shadow-sm">
+              <div className="flex items-center gap-2">
+                <Check size={17} aria-hidden className="text-saffron-2" />
+                <span className="flex-1 font-display text-lg text-espresso">Entertainment saved</span>
+                <a href="#entertainment" className="link-underline text-sm text-saffron-2">Edit</a>
+              </div>
+              <p className="mt-1 text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">{performances.join(" · ")}</p>
+              <p className="mt-2 text-xs font-medium text-espresso">Included with your menu in one quote.</p>
+            </div>
+          )}
           <ol className="mx-auto mt-7 flex max-w-lg flex-wrap items-center justify-center gap-2 font-sans text-[0.72rem] font-medium sm:gap-3 sm:text-xs">
             {c.steps.map((s, i) => (
               <li key={s} className="flex items-center gap-2 sm:gap-3">
@@ -411,6 +430,8 @@ export default function Menu({ performances = [], onRemovePerformance }: Props) 
                   </motion.div>
                 </AnimatePresence>
 
+                <RequestField kind="food" requests={food} />
+
                 {/* Course navigation */}
                 <div className="mt-6 flex items-center justify-between gap-3">
                   <button
@@ -459,27 +480,17 @@ export default function Menu({ performances = [], onRemovePerformance }: Props) 
                 <div className="relative px-6 pb-4 pt-6 text-center">
                   <span aria-hidden className="mx-auto block h-px w-16 bg-saffron/60" />
                   <p className="mt-3 font-display text-[1.7rem] italic leading-none">{performances.length ? "Your event quote" : c.listTitle}</p>
-                  <label htmlFor="menu-name" className="sr-only">
-                    {c.nameLabel}
-                  </label>
-                  <input
-                    id="menu-name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder={c.namePlaceholder}
-                    maxLength={60}
-                    className="mx-auto mt-3 block w-full max-w-[16rem] border-b border-dashed border-ivory/20 bg-transparent pb-1 text-center font-display text-base italic text-saffron outline-none placeholder:font-sans placeholder:text-sm placeholder:not-italic placeholder:text-ivory/30 focus:border-saffron"
-                  />
-                  {picked.length > 0 && (
+                  {hasFood && (
                     <button
                       type="button"
                       onClick={() => {
                         setPicked([]);
+                        food.clear();
                         setPreset(null);
                       }}
-                      className="absolute right-5 top-5 inline-flex items-center gap-1 font-sans text-[0.7rem] text-ivory/50 transition-colors hover:text-ivory"
+                      className="mt-3 inline-flex items-center gap-1 font-sans text-xs text-ivory/70 transition-colors hover:text-ivory"
                     >
-                      <Trash2 size={12} /> {c.clear}
+                      <Trash2 size={12} /> {c.clear} menu
                     </button>
                   )}
                 </div>
@@ -512,7 +523,7 @@ export default function Menu({ performances = [], onRemovePerformance }: Props) 
 
                 {/* Selected dishes */}
                 <div className="mt-4 px-6">
-                  {grouped.length === 0 ? (
+                  {!hasFood && !performances.length ? (
                     <p className="rounded-brand border border-dashed border-ivory/15 px-4 py-5 text-center font-sans text-sm leading-relaxed text-ivory/55">{c.listEmpty}</p>
                   ) : (
                     <AnimatePresence initial={false}>
@@ -553,13 +564,28 @@ export default function Menu({ performances = [], onRemovePerformance }: Props) 
                   )}
                 </div>
 
+                {food.items.length > 0 && (
+                  <div className="mt-4 px-6">
+                    <p className="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-saffron">Food requests</p>
+                    <ul className="mt-1">
+                      {food.items.map((item) => (
+                        <li key={item} className="flex items-center justify-between gap-3 py-1">
+                          <span className="font-display text-ivory/90 [overflow-wrap:anywhere]">{item}</span>
+                          <button type="button" aria-label={`Remove food request: ${item}`} onClick={() => food.remove(item)} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ivory/70 hover:bg-ivory/10 hover:text-ivory">
+                            <X size={14} />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {performances.length > 0 && (
                   <div className="mt-4 px-6">
                     <p className="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-saffron/90">Entertainment</p>
                     <ul className="mt-1">
                       {performances.map((name) => (
                         <li key={name} className="flex items-center justify-between gap-3 py-0.5">
-                          <span className="font-display text-[0.98rem] text-ivory/90">{name}</span>
+                          <span className="font-display text-[0.98rem] text-ivory/90 [overflow-wrap:anywhere]">{name}</span>
                           <button type="button" aria-label={`Remove ${name}`} onClick={() => onRemovePerformance?.(name)} className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-ivory/55 hover:bg-ivory/10 hover:text-ivory">
                             <X size={13} />
                           </button>
@@ -659,18 +685,34 @@ export default function Menu({ performances = [], onRemovePerformance }: Props) 
                     className="mt-2 w-full rounded-xl border border-ivory/15 bg-ivory/5 px-4 py-2.5 font-sans text-sm text-ivory outline-none [color-scheme:dark] focus:border-saffron"
                   />
 
-                  {/* Special requests */}
-                  <label htmlFor="menu-notes" className="mt-6 block font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ivory/55">
-                    {c.notesLabel} <span className="normal-case tracking-normal text-ivory/35">({c.dateOptional})</span>
+                  <label htmlFor="menu-name" className="mt-6 block font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ivory/75">
+                    {c.nameLabel} <span className="normal-case tracking-normal text-ivory/55">({c.dateOptional})</span>
                   </label>
-                  <textarea
-                    id="menu-notes"
-                    rows={2}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder={c.notesPlaceholder}
-                    className="mt-2 w-full resize-none rounded-xl border border-ivory/15 bg-ivory/5 px-4 py-2.5 font-sans text-sm text-ivory outline-none placeholder:text-ivory/30 focus:border-saffron"
+                  <input
+                    id="menu-name"
+                    name="name"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={c.namePlaceholder}
+                    maxLength={60}
+                    className="mt-2 w-full rounded-xl border border-ivory/15 bg-ivory/5 px-4 py-2.5 font-sans text-base text-ivory outline-none placeholder:text-ivory/45 focus:border-saffron"
                   />
+                  <label htmlFor="menu-phone" className="mt-6 block font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ivory/75">
+                    {c.phoneLabel} <span className="normal-case tracking-normal text-ivory/55">({c.dateOptional})</span>
+                  </label>
+                  <input
+                    id="menu-phone"
+                    name="tel"
+                    type="tel"
+                    autoComplete="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value.replace(/[^0-9+() -]/g, ""))}
+                    placeholder="+91 98765 43210"
+                    maxLength={24}
+                    className="mt-2 w-full rounded-xl border border-ivory/15 bg-ivory/5 px-4 py-2.5 font-sans text-base text-ivory outline-none placeholder:text-ivory/45 focus:border-saffron"
+                  />
+
                 </div>
               </div>
 

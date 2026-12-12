@@ -45,7 +45,7 @@ export default function Reveal({ children, y = 24, delay = 0, as = "div", classN
 
   const Tag = as as any;
   return (
-    <Tag ref={ref as any} className={className} style={{ opacity: 0 }}>
+    <Tag ref={ref as any} data-reveal="" className={className} style={{ opacity: 0 }}>
       {children}
     </Tag>
   );

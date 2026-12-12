@@ -4,15 +4,10 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { logo, logoMark, site } from "@/config/site";
 
-/**
- * Intro: a gold ring draws itself around the brand mark, the name rises in
- * letter by letter, a hairline fills like a progress bar — then a gold seam
- * opens across the middle and the two halves part like curtains to reveal the
- * page. Locks scroll while visible; honours prefers-reduced-motion.
- */
+/** Keep the artwork still while the gold ring turns around it. */
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CURTAIN = [0.76, 0, 0.24, 1] as const;
-const HOLD_MS = 2300;
+const HOLD_MS = 1250;
 
 type Phase = "intro" | "reveal" | "done";
 
@@ -26,7 +21,6 @@ export default function Loader() {
     // Lock on <html>, not <body>: the Header manages body overflow for its drawer.
     const root = document.documentElement;
     root.style.overflow = "hidden";
-    window.scrollTo(0, 0);
     const t = window.setTimeout(() => setPhase("reveal"), r ? 400 : HOLD_MS);
     return () => {
       window.clearTimeout(t);
@@ -47,7 +41,7 @@ export default function Loader() {
   const letters = Array.from(site.name);
 
   return (
-    <div className={`fixed inset-0 z-[300] ${revealing ? "pointer-events-none" : ""}`}>
+    <div id="site-loader" className={`fixed inset-0 z-[300] ${revealing ? "pointer-events-none" : ""}`}>
       {/* Curtains */}
       {(["top", "bottom"] as const).map((side) => (
         <motion.div
@@ -86,20 +80,14 @@ export default function Loader() {
         transition={{ duration: 0.4, ease: EASE }}
       >
         {logo ? (
-          // Exact brand artwork: the full A TO Z EVENTS logo, untouched.
-          // eslint-disable-next-line @next/next/no-img-element
-          <motion.img
-            src={logo}
-            alt=""
-            aria-hidden
-            width={494}
-            height={586}
-            draggable={false}
-            className="h-auto w-[min(58vw,240px)] select-none md:w-[280px]"
-            initial={{ opacity: 0, scale: 0.9, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: reduce ? 0 : 1.1, delay: reduce ? 0 : 0.15, ease: EASE }}
-          />
+          <div className="relative grid aspect-square w-[min(46.4vw,192px)] grid-cols-1 place-items-center md:w-[224px]">
+            <svg aria-hidden viewBox="0 0 120 120" fill="none" className="absolute inset-0 h-full w-full motion-safe:animate-[spin_1.25s_linear_infinite]">
+              <circle cx="60" cy="60" r="59" stroke="var(--saffron)" strokeOpacity=".23" />
+              <circle cx="60" cy="60" r="59" stroke="#efc579" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="104 267" />
+            </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} alt="" width={494} height={586} draggable={false} className="h-auto w-[62.5%] select-none" />
+          </div>
         ) : (
         <>
         {/* Ring + mark */}
@@ -178,15 +166,6 @@ export default function Loader() {
         </>
         )}
 
-        {/* Progress hairline */}
-        <span aria-hidden className="mt-8 block h-px w-40 overflow-hidden bg-ivory/10">
-          <motion.span
-            className="block h-full origin-left bg-saffron"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: reduce ? 0 : HOLD_MS / 1000 - 0.2, ease: [0.45, 0, 0.2, 1] }}
-          />
-        </span>
       </motion.div>
     </div>
   );

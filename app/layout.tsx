@@ -44,25 +44,25 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seo.title,
     description: seo.ogDescription,
-    images: [brandAssets.ogImage],
+    images: [{ url: brandAssets.ogImage, alt: seo.title }],
   },
   icons: {
     icon: [
-      { url: icon("favicon.ico"), sizes: "any" },
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
       { url: icon("favicon-16x16.png"), type: "image/png", sizes: "16x16" },
       { url: icon("favicon-32x32.png"), type: "image/png", sizes: "32x32" },
-      { url: icon("icon.svg"), type: "image/svg+xml" },
+      { url: icon("favicon-48x48.png"), type: "image/png", sizes: "48x48" },
       { url: icon("android-chrome-192x192.png"), type: "image/png", sizes: "192x192" },
       { url: icon("android-chrome-512x512.png"), type: "image/png", sizes: "512x512" },
     ],
-    shortcut: [icon("favicon.ico")],
+    shortcut: ["/favicon.ico"],
     apple: [{ url: icon("apple-touch-icon.png"), sizes: "180x180" }],
   },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: `${site.name} ${site.kicker}`,
+    title: site.name,
   },
   robots: {
     index: true,
@@ -95,7 +95,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={seo.lang} className={`${fraunces.variable} ${manrope.variable}`}>
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <noscript><style>{`#site-loader { display:none } main [data-reveal] {opacity:1 !important}`}</style></noscript>
       </head>
       <body style={themeStyle}>
         <Loader />

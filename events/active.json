@@ -1,19 +1,19 @@
 {
   "slug": "a-to-z-event-s-kozhikode",
-  "name": "A TO Z Event's",
-  "shortName": "A TO Z Event's",
+  "name": "A TO Z Events",
+  "shortName": "A TO Z Events",
   "descriptor": "Event Management",
-  "address": "Arayidathupalam, Kozhikode, Keralam 673004",
-  "area": "Arayidathupalam",
+  "address": "Thiruthiyad, Kozhikode, Kerala 673004",
+  "area": "Thiruthiyad",
   "city": "Kozhikode",
   "district": "Kozhikode",
   "region": "Kerala",
   "postalCode": "673004",
   "geo": {
-    "lat": 11.2577787,
-    "lng": 75.7887452
+    "lat": 11.262069,
+    "lng": 75.7936951
   },
-  "mapsLink": "https://maps.google.com/?cid=6016613495932240950",
+  "mapsLink": "https://maps.app.goo.gl/Ek3SAkv35yNLsSLr9",
   "phone": "+91 87142 66883",
   "whatsapp": "918714266883",
   "hours": "Open 24 hours · all days",
