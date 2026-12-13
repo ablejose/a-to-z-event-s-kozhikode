@@ -41,15 +41,17 @@ export default function Entertainment({ selected, onToggle, requests, onSave }: 
         <figure className="lg:order-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={asset("entertainment/performances-with-dhol.webp")}
-            alt="A Nasik Dhol drummer in the center, surrounded by Chendamelam, a wedding band set, Kathakali and Oppana"
-            width={1448}
-            height={1086}
+            src={asset("entertainment/performance-gallery.webp")}
+            alt="Top row: Chendamelam, a woman playing a Nasik dhol, and a wedding brass band. Bottom row: Kathakali and Oppana."
+            width={1258}
+            height={816}
             loading="lazy"
             decoding="async"
             className="h-auto w-full rounded-[22px] border border-sand"
           />
-          <figcaption className="mt-2.5 font-sans text-xs text-muted">Illustrations of the performances</figcaption>
+          <figcaption className="mt-2.5 font-sans text-xs text-muted">
+            Nasik Dhol, top center · <a href="https://commons.wikimedia.org/wiki/File:Nashik_Dhol.jpg" className="underline underline-offset-2">Photo by Joshi Aaditya</a>
+          </figcaption>
         </figure>
 
         <div className="lg:order-1">
