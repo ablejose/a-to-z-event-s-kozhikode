@@ -33,12 +33,16 @@ export default function Entertainment({ selected, onToggle, requests, onSave }: 
 
   return (
     <section id="entertainment" aria-labelledby="entertainment-heading" className="bg-white py-16 md:py-24">
-      <div className="mx-auto grid max-w-shell items-center gap-8 px-6 lg:grid-cols-2 lg:gap-14">
+      <div className="mx-auto grid max-w-shell items-center gap-8 px-6 lg:grid-cols-2 lg:gap-x-14">
+        <header className="lg:col-span-2">
+          <h2 id="entertainment-heading" className="display text-4xl md:text-5xl">Entertainment</h2>
+          <p className="body-copy mt-4 max-w-2xl">Choose live performances and special effects for your celebration. Ask for rates separately or include them in your catering quote.</p>
+        </header>
         <figure className="lg:order-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={asset("entertainment/performances.webp")}
-            alt="Four panels depicting Chendamelam drummers, a wedding band set, Kathakali and Oppana"
+            src={asset("entertainment/performances-with-dhol.webp")}
+            alt="A Nasik Dhol drummer in the center, surrounded by Chendamelam, a wedding band set, Kathakali and Oppana"
             width={1448}
             height={1086}
             loading="lazy"
@@ -49,10 +53,7 @@ export default function Entertainment({ selected, onToggle, requests, onSave }: 
         </figure>
 
         <div className="lg:order-1">
-          <h2 id="entertainment-heading" className="display text-4xl md:text-5xl">Entertainment</h2>
-          <p className="body-copy mt-4">Choose live performances and special effects for your celebration. Ask for rates separately or include them in your catering quote.</p>
-
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-2" aria-label="Entertainment options">
+          <ul className="grid gap-2.5 sm:grid-cols-2" aria-label="Entertainment options">
             {entertainmentOptions.map(({ name, description }) => {
               const active = selected.includes(name);
               return (

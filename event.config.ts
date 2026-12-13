@@ -19,7 +19,7 @@ event.overrides = {
       title: "Entertainment",
       blurb: "Welcome your guests with a live band or a traditional Kerala performance.",
       bullets: ["Band Set, Chendamelam & Nasik Dhol", "Kathakali, Oppana & Party Poppers"],
-      image: "entertainment/wedding-brass-band.webp",
+      image: "entertainment/band-set.webp",
     },
     {
       id: "wedding-flowers",

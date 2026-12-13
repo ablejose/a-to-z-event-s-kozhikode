@@ -62,14 +62,14 @@ export default function Services() {
                 >
                   <Img
                     src={s.image}
-                    alt={s.title}
+                    alt={s.id === "entertainment" ? "Indian wedding band in maroon uniforms playing trumpets and drums" : s.title}
                     fallbackSeed={s.image}
                     className={cn(
                       "absolute inset-0 h-full w-full object-cover transition-transform duration-700 lg:group-hover:scale-105",
-                      s.id === "entertainment" && "object-[center_60%]"
+                      s.id === "entertainment" && "sm:object-[8%_center] lg:object-center"
                     )}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/0" />
+                  <div className={cn("absolute inset-0 bg-gradient-to-t from-ink/95 to-ink/0", s.id === "entertainment" ? "via-ink/25" : "via-ink/45")} />
                   <div
                     className={`absolute inset-x-0 bottom-0 p-6 transition-opacity duration-300 lg:group-hover:opacity-0 lg:group-focus-within:opacity-0 ${
                       open ? "opacity-0" : "opacity-100"
