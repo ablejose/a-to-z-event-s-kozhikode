@@ -90,7 +90,7 @@ export default function Footer() {
                 <img src={logoMark} alt="" aria-hidden className="h-10 w-10 object-contain" />
               )}
               <div>
-                <p className="font-display text-2xl leading-none">{site.name}</p>
+                <p className="font-display text-2xl leading-none">{site.name.toUpperCase()}</p>
                 <p className="mt-1 font-sans text-[0.62rem] uppercase tracking-[0.26em] text-saffron">{site.kicker}</p>
               </div>
             </div>
@@ -136,7 +136,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-ivory/10 pt-6 text-center font-sans text-xs text-ivory/50 md:flex-row md:text-left">
           <p>
-            © {year} {site.fullName} · {site.city}
+            © {year} {site.fullName.toUpperCase()} · {site.city}
           </p>
           <p>{copy.footer.note}</p>
         </div>
