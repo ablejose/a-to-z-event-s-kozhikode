@@ -1,10 +1,9 @@
 import { Phone, MapPin, Clock, Instagram, Facebook, Mail, Navigation } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { copy, logoMark, site, telLink, waLink } from "@/config/site";
+import { copy, logoMark, site, waLink } from "@/config/site";
+import PhoneNumbers from "@/components/PhoneNumbers";
 import { t } from "@/lib/copy";
-
-const tel = (p: string) => `tel:${p.replace(/[^\d+]/g, "")}`;
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -31,10 +30,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Phone size={17} className="mt-0.5 shrink-0 text-saffron" />
-                <span className="flex flex-wrap gap-x-4 gap-y-1">
-                  <a href={telLink} className="link-underline">{site.phone}</a>
-                  {site.phoneAlt && <a href={tel(site.phoneAlt)} className="link-underline">{site.phoneAlt}</a>}
-                </span>
+                <PhoneNumbers />
               </li>
               {site.email && (
                 <li className="flex items-center gap-3">

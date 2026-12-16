@@ -2,7 +2,7 @@
 import { event } from "@/event.config";
 import { templateCopy } from "@/config/template";
 import { t } from "@/lib/copy";
-import { brandAssets, site } from "@/config/site";
+import { brandAssets, contactPhones, site } from "@/config/site";
 import { services } from "@/config/services";
 
 const s = templateCopy.seo;
@@ -30,7 +30,7 @@ export const jsonLd = {
   image: [`${site.url}${brandAssets.ogImage}`, `${site.url}${brandAssets.heroPoster}`],
   logo: `${site.url}${brandAssets.dir}/android-chrome-512x512.png`,
   url: site.url,
-  telephone: site.phone,
+  telephone: site.phoneAlt ? contactPhones : site.phone,
   currenciesAccepted: s.currency,
   servesCuisine: [...s.cuisines],
   hasMenu: `${site.url}/#menu`,

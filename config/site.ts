@@ -95,7 +95,9 @@ export const DEFAULT_WA_MESSAGE = t(templateCopy.cta.waMessage);
 export const waLink = (text: string = DEFAULT_WA_MESSAGE) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
-export const telLink = `tel:${site.phone.replace(/[^\d+]/g, "")}`;
+export const contactPhones = site.phoneAlt ? [site.phone, site.phoneAlt] : [site.phone];
+export const telHref = (number: string) => `tel:${number.replace(/[^\d+]/g, "")}`;
+export const telLink = telHref(site.phone);
 
 /** Nav, minus links to sections this event doesn't render (no photos / no reviews). */
 export const navLinks = templateCopy.nav.filter(

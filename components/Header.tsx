@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, Phone } from "lucide-react";
 import { site, navLinks, telLink, waLink, copy, logo, logoMark } from "@/config/site";
+import PhoneNumbers from "@/components/PhoneNumbers";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -185,9 +186,9 @@ export default function Header() {
                 <Button href={waLink()} variant="whatsapp" external onClick={() => setOpen(false)}>
                   {copy.cta.whatsapp}
                 </Button>
-                <Button href={telLink} variant="outline" className="border-ivory/50 text-ivory" onClick={() => setOpen(false)}>
-                  Call {site.phone}
-                </Button>
+                <div className="rounded-full border border-ivory/50 px-3 py-3 text-center font-sans text-sm font-medium text-ivory">
+                  <PhoneNumbers onCall={() => setOpen(false)} />
+                </div>
               </div>
             </motion.div>
           </motion.div>
